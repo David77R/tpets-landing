@@ -2224,6 +2224,16 @@ body.drawer-lock .side-dock {
   100% { box-shadow: 0 0 0 0 rgba(193, 18, 24, 0); }
 }
 
+@media (max-width: 767px) {
+  .side-dock:not(.dock-in) {
+    opacity: 0;
+    transform: translateX(76px);
+  }
+  .side-dock:not(.dock-in) .fab-item {
+    pointer-events: none;
+  }
+}
+
 @media (max-width: 639px) {
   .pet-bubble.hide-sm {
     display: none;
@@ -3130,7 +3140,9 @@ document.addEventListener("keydown", (e) => {
 
 const mainNav = document.getElementById("mainNav");
 const scrollProgress = document.getElementById("scrollProgress");
+const sideDock = document.querySelector(".side-dock");
 let scrollTicking = false;
+let dockShownOnce = false;
 
 function updateScrollBone() {
   scrollTicking = false;
@@ -3142,6 +3154,12 @@ function updateScrollBone() {
   scrollProgress.style.setProperty("--sp", sp.toFixed(4));
   scrollProgress.style.setProperty("--bone-rot", `${rot.toFixed(1)}deg`);
   mainNav.classList.toggle("is-scrolled", y > 16);
+  const showDock = y > 220;
+  sideDock.classList.toggle("dock-in", showDock);
+  if (showDock && !dockShownOnce) {
+    dockShownOnce = true;
+    setTimeout(flashTag, 380);
+  }
 }
 
 window.addEventListener("scroll", () => {
