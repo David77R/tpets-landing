@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>T-PETS Mobile Pet Grooming | Greater Orlando — 15% OFF Grand Opening</title>
 <meta name="description" content="T-PETS Mobile Pet Grooming in Greater Orlando. We come to you! Full spa baths, haircuts, cat grooming & dental cleaning right at your driveway. Open Mon–Sun.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23053365' stroke='%23061a33' stroke-width='2'/%3E%3Cpath fill='%23c11218' stroke='%23f6ebd9' stroke-width='1.2' d='M8.5 11a3.2 3.2 0 0 0-2.4 5 3.2 3.2 0 0 0 2.4 5c1.3 0 2.4-.7 2.9-1.8h9.2c.5 1.1 1.6 1.8 2.9 1.8a3.2 3.2 0 0 0 2.4-5 3.2 3.2 0 0 0-2.4-5c-1.3 0-2.4.7-2.9 1.8h-9.2c-.5-1.1-1.6-1.8-2.9-1.8z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
@@ -669,11 +670,11 @@ p {
 }
 
 .hero h1 {
-  font-size: clamp(2.05rem, 5.2vw, 3.35rem);
+  font-size: clamp(1.9rem, 3.85vw, 2.85rem);
   color: var(--cream);
   margin: 0 auto;
   text-shadow: 3px 3px 0 var(--ink);
-  line-height: 1.08;
+  line-height: 1.1;
 }
 
 .hero h1 .h1-line1 {
@@ -1623,15 +1624,18 @@ html.has-reveal [data-reveal].in {
   padding-bottom: 0;
 }
 
+.sched-rows span {
+  white-space: nowrap;
+}
+
 .sched-rows span:last-child {
   color: var(--navy);
   font-weight: 900;
-  white-space: nowrap;
 }
 
 .footer-bottom {
   margin-top: 34px;
-  padding-top: 18px;
+  padding: 18px 64px 0 0;
   border-top: 1px solid rgba(125, 205, 238, 0.22);
   display: flex;
   flex-wrap: wrap;
@@ -1920,14 +1924,13 @@ body.overlay-lock .side-dock {
   100% { box-shadow: 0 0 0 0 rgba(193, 18, 24, 0); }
 }
 
-@media (max-width: 767px) {
-  .side-dock:not(.dock-in) {
-    opacity: 0;
-    transform: translateX(76px);
-  }
-  .side-dock:not(.dock-in) .fab-item {
-    pointer-events: none;
-  }
+.side-dock:not(.dock-in) {
+  opacity: 0;
+  transform: translateX(76px);
+}
+
+.side-dock:not(.dock-in) .fab-item {
+  pointer-events: none;
 }
 
 @media (min-width: 640px) {
@@ -2774,25 +2777,25 @@ const places = [
   { n: "Orlando", c: [28.5383, -81.3792], lx: 11, ly: 15, la: "start", a: "downtown orlando thornton park milk district conway", z: "32801 32802 32803 32804 32805 32806 32807 32808 32809 32810 32811 32812 32814 32817 32818 32820 32822 32825 32826 32828 32829 32831 32833 32839" },
   { n: "Winter Park", c: [28.6000, -81.3392], lx: 10, ly: 4, la: "start", a: "baldwin park", z: "32789 32790 32792 32793" },
   { n: "Maitland", c: [28.6278, -81.3631], a: "eatonville", z: "32751" },
-  { n: "Lake Nona", c: [28.3876, -81.2449], lx: 0, ly: 18, la: "middle", a: "medical city laureate park", z: "32827 32832 32824" },
-  { n: "Dr. Phillips", c: [28.4489, -81.4915], lx: 0, ly: 18, la: "middle", a: "doctor phillips sand lake international drive idrive", z: "32819 32821 32836" },
+  { n: "Lake Nona", c: [28.3876, -81.2449], lx: 10, ly: 4, la: "start", a: "medical city laureate park", z: "32827 32832 32824" },
+  { n: "Dr. Phillips", c: [28.4489, -81.4915], lx: 10, ly: 4, la: "start", a: "doctor phillips sand lake international drive idrive", z: "32819 32821 32836" },
   { n: "Windermere", c: [28.4958, -81.5348], lx: -9, ly: 4, la: "end", a: "gotha isleworth", z: "34786" },
-  { n: "Horizon West", c: [28.4410, -81.6180], lx: -9, ly: 4, la: "end", a: "hamlin", z: "34787" },
-  { n: "Winter Garden", c: [28.5653, -81.5862], lx: 0, ly: 18, la: "middle", a: "oakland", z: "34787 34760" },
+  { n: "Horizon West", c: [28.4350, -81.6180], lx: -9, ly: 4, la: "end", a: "hamlin", z: "34787" },
+  { n: "Winter Garden", c: [28.5653, -81.5862], lx: 0, ly: -10, la: "middle", a: "oakland", z: "34787 34760" },
   { n: "Ocoee", c: [28.5692, -81.5440], a: "metrowest", z: "34761 32835" },
-  { n: "Hunter's Creek", c: [28.3572, -81.4281], lx: 10, ly: 4, la: "start", a: "hunters creek meadow woods", z: "32837" },
-  { n: "Kissimmee", c: [28.2920, -81.4076], lx: 0, ly: 18, la: "middle", a: "poinciana buenaventura lakes", z: "34741 34743 34744 34746 34758 34759" },
-  { n: "Celebration", c: [28.3253, -81.5339], lx: 0, ly: 18, la: "middle", a: "championsgate", z: "34747" },
+  { n: "Hunter's Creek", c: [28.3572, -81.4281], lx: 0, ly: -9, la: "middle", a: "hunters creek meadow woods", z: "32837" },
+  { n: "Kissimmee", c: [28.2920, -81.4076], lx: 10, ly: 4, la: "start", a: "poinciana buenaventura lakes", z: "34741 34743 34744 34746 34758 34759" },
+  { n: "Celebration", c: [28.3253, -81.5339], lx: -9, ly: 4, la: "end", a: "championsgate", z: "34747" },
   { n: "Davenport", c: [28.1614, -81.6017], lx: 0, ly: -10, la: "middle", a: "four corners champions gate", z: "33837 33896 33897" },
-  { n: "St. Cloud", c: [28.2489, -81.2812], lx: 0, ly: 18, la: "middle", a: "saint cloud narcoossee", z: "34769 34771 34772 34773" },
+  { n: "St. Cloud", c: [28.2489, -81.2812], lx: 10, ly: 4, la: "start", a: "saint cloud narcoossee", z: "34769 34771 34772 34773" },
   { n: "Altamonte Springs", c: [28.6611, -81.3656], lx: -9, ly: 4, la: "end", a: "casselberry wekiwa", z: "32701 32714 32707" },
   { n: "Longwood", c: [28.7031, -81.3384], a: "sweetwater", z: "32750 32779" },
   { n: "Winter Springs", c: [28.6989, -81.2750], a: "tuskawilla", z: "32708" },
-  { n: "Oviedo", c: [28.6700, -81.2081], lx: 0, ly: 18, la: "middle", a: "waterford lakes avalon park ucf chuluota", z: "32765 32766" },
+  { n: "Oviedo", c: [28.6700, -81.2081], lx: 10, ly: 4, la: "start", a: "waterford lakes avalon park ucf chuluota", z: "32765 32766" },
   { n: "Lake Mary", c: [28.7589, -81.3178], lx: -9, ly: 4, la: "end", a: "heathrow", z: "32746" },
   { n: "Sanford", c: [28.8029, -81.2695], lx: 10, ly: 4, la: "start", a: "", z: "32771 32773" },
   { n: "Apopka", c: [28.6934, -81.5322], lx: -9, ly: 4, la: "end", a: "zellwood", z: "32703 32712" },
-  { n: "Mount Dora", c: [28.8025, -81.6445], lx: 10, ly: 4, la: "start", a: "eustis tavares sorrento", z: "32757 32776" },
+  { n: "Mount Dora", c: [28.8025, -81.6445], lx: 0, ly: 17, la: "middle", a: "eustis tavares sorrento", z: "32757 32776" },
   { n: "Clermont", c: [28.5494, -81.7729], lx: 0, ly: 18, la: "middle", a: "minneola montverde groveland", z: "34711 34714 34715 34736" },
   { n: "College Park", c: [28.5744, -81.3892], a: "ivanhoe", z: "" }
 ];
