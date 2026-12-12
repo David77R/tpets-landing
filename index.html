@@ -838,7 +838,7 @@ html.has-reveal [data-reveal].in {
 
 .packages {
   display: grid;
-  gap: 20px;
+  gap: 22px;
 }
 
 .pkg {
@@ -863,14 +863,19 @@ html.has-reveal [data-reveal].in {
   box-shadow: 8px 8px 0 var(--sky);
 }
 
-.pkg.cat-card {
-  background: var(--cream-soft);
-  box-shadow: 6px 6px 0 var(--cream);
+.pkg.curly-card {
+  background: #fdfaf4;
+  box-shadow: 6px 6px 0 #d8e5f2;
 }
 
 .pkg.dental-card {
   background: var(--mist);
   box-shadow: 6px 6px 0 var(--sky);
+}
+
+.pkg.cat-card {
+  background: var(--cream-soft);
+  box-shadow: 6px 6px 0 var(--cream);
 }
 
 .pkg .badge {
@@ -887,24 +892,48 @@ html.has-reveal [data-reveal].in {
   padding: 2px 13px;
 }
 
-.pkg-top {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
+.pkg h3 {
+  font-size: 1.44rem;
+  line-height: 1.12;
+  color: var(--navy);
 }
 
-.pkg h3 {
-  font-size: 1.52rem;
+.pkg.featured h3 {
+  color: var(--cream);
+}
+
+.pkg-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.pkg-from {
+  font-family: var(--display);
+  font-size: 0.96rem;
+  letter-spacing: 0.01em;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--cream);
+  border: 2px solid var(--ink);
+  white-space: nowrap;
+}
+
+.pkg.featured .pkg-from {
+  background: var(--cream);
+  color: var(--navy);
 }
 
 .pkg-off {
   font-family: var(--display);
-  font-size: 0.82rem;
-  padding: 2px 9px;
+  font-size: 0.8rem;
+  padding: 3px 10px;
   border-radius: 999px;
-  background: var(--mist);
-  color: var(--navy);
+  background: var(--red);
+  color: var(--cream);
   border: 2px solid var(--ink);
   white-space: nowrap;
 }
@@ -914,15 +943,12 @@ html.has-reveal [data-reveal].in {
   color: var(--ink);
 }
 
-.pkg.dental-card .pkg-off {
-  background: var(--foam);
-}
-
 .pkg-tag {
   font-size: 0.9rem;
   font-weight: 700;
   color: var(--muted);
-  margin-top: 4px;
+  margin-top: 8px;
+  line-height: 1.45;
 }
 
 .pkg.featured .pkg-tag {
@@ -931,27 +957,29 @@ html.has-reveal [data-reveal].in {
 
 .pkg ul {
   flex: 1;
-  margin: 16px 0 20px;
+  margin: 14px 0 16px;
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 9px;
-  font-size: 0.95rem;
+  gap: 8px;
+  font-size: 0.92rem;
+  align-content: start;
 }
 
 .pkg li {
   position: relative;
-  padding-left: 27px;
+  padding-left: 25px;
   font-weight: 800;
+  line-height: 1.35;
 }
 
 .pkg li::before {
   content: "";
   position: absolute;
   left: 0;
-  top: 4px;
-  width: 17px;
-  height: 17px;
+  top: 3px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   background: radial-gradient(circle at 32% 32%, #fff 0 22%, var(--sky) 24%);
   border: 2px solid var(--ink);
@@ -961,8 +989,119 @@ html.has-reveal [data-reveal].in {
   border-color: var(--cream);
 }
 
+.pkg-tiers {
+  margin: 0 0 16px;
+  border: 2px solid var(--ink);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--text);
+  overflow: hidden;
+}
+
+.pkg.featured .pkg-tiers {
+  background: rgba(1, 24, 51, 0.58);
+  border-color: var(--sky);
+  color: var(--foam);
+}
+
+.pkg-tiers summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 13px;
+  font-weight: 900;
+  font-size: 0.85rem;
+  color: var(--navy);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.pkg.featured .pkg-tiers summary {
+  color: var(--sky);
+}
+
+.pkg-tiers summary::-webkit-details-marker {
+  display: none;
+}
+
+.pkg-tiers summary::after {
+  content: "+";
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: var(--sky);
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 0.98rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: transform 0.2s var(--ease-out), background 0.2s ease;
+}
+
+.pkg-tiers[open] summary::after {
+  transform: rotate(45deg);
+  background: var(--red);
+  color: var(--cream);
+}
+
+.pkg-tier-box {
+  flex: 1;
+  margin: 14px 0 18px;
+  padding: 11px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.pkg-tier-list {
+  display: grid;
+  gap: 6px;
+  padding: 0 13px 11px;
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.pkg-tier-box .pkg-tier-list {
+  padding: 0;
+  font-size: 0.88rem;
+  gap: 7px;
+}
+
+.pkg-tier-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 6px;
+  border-top: 1.5px dashed rgba(6, 26, 51, 0.16);
+}
+
+.pkg-tier-box .pkg-tier-row:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.pkg.featured .pkg-tier-row {
+  border-top-color: rgba(125, 205, 238, 0.26);
+}
+
+.pkg-tier-row b {
+  font-weight: 900;
+  color: var(--navy);
+  white-space: nowrap;
+}
+
+.pkg.featured .pkg-tier-row b {
+  color: var(--sky);
+}
+
 .pkg .btn {
   width: 100%;
+  margin-top: auto;
   padding: 11px 18px;
   font-size: 1.02rem;
 }
@@ -1914,6 +2053,10 @@ body.overlay-lock .side-dock {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .packages > .pkg:nth-child(5) {
+    grid-column: 1 / -1;
+  }
+
   .side-dock {
     right: 18px;
     bottom: 20px;
@@ -2014,16 +2157,32 @@ body.overlay-lock .side-dock {
   }
 
   .packages {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     align-items: stretch;
   }
 
+  .packages > .pkg:nth-child(1),
+  .packages > .pkg:nth-child(2),
+  .packages > .pkg:nth-child(3) {
+    grid-column: span 2;
+  }
+
+  .packages > .pkg:nth-child(4),
+  .packages > .pkg:nth-child(5) {
+    grid-column: span 3;
+  }
+
+  .pkg.cat-card ul {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px 14px;
+  }
+
   .pkg.featured {
-    transform: translateY(-10px);
+    transform: translateY(-8px);
   }
 
   .pkg.featured:hover {
-    transform: translateY(-15px);
+    transform: translateY(-13px);
   }
 
   .coverage {
@@ -2202,69 +2361,133 @@ body.overlay-lock .side-dock {
   <section class="section" id="services">
     <div class="wrap">
       <div class="section-head" data-reveal>
-        <h2 data-i18n="sh">Simple, Full-Care Grooming Packages</h2>
-        <p data-i18n="sp">Tailored to your pet's coat and size, right outside your home.</p>
+        <h2 data-i18n="sh">Our Grooming Services</h2>
+        <p data-i18n="sp">Tailored to your pet's coat and size, parked right outside your home.</p>
       </div>
       <div class="packages">
         <article class="pkg" data-reveal style="--d:0ms">
-          <div class="pkg-top">
-            <h3 data-i18n="p1t">Bath &amp; Brush</h3>
+          <h3 data-i18n="p1t">Full Bath Service</h3>
+          <div class="pkg-meta">
+            <span class="pkg-from" data-i18n="p1from">Starting at $50</span>
             <span class="pkg-off">15% OFF</span>
           </div>
-          <p class="pkg-tag" data-i18n="p1sub">Routine clean-up &amp; refresh</p>
+          <p class="pkg-tag" data-i18n="p1sub">Complete bath, brush-out &amp; hygiene refresh</p>
           <ul>
-            <li data-i18n="p1a">Warm hydro-bath &amp; blow-dry</li>
-            <li data-i18n="p1b">Brush-out &amp; ear cleaning</li>
-            <li data-i18n="p1c">Nail clipping &amp; grinding</li>
-            <li data-i18n="p1d">Sanitary trim &amp; cologne</li>
+            <li data-i18n="p1a">Full Bath &amp; Gentle Air-Dry</li>
+            <li data-i18n="p1b">Full Brush-Out</li>
+            <li data-i18n="p1c">Nail Trimming &amp; Smooth Grinding</li>
+            <li data-i18n="p1d">Neat Paw Rounding</li>
+            <li data-i18n="p1e">Ear Cleaning &amp; Sanitary Clean</li>
+            <li data-i18n="p1f">Pet-Safe Cologne Perfume</li>
           </ul>
-          <a class="btn btn-foam js-book" href="https://booking.moego.pet/ol/landing?name=TPetsGrooming" target="_blank" rel="noopener" data-i18n="p1cta">Book Bath &amp; Brush</a>
+          <details class="pkg-tiers">
+            <summary data-i18n="szSum">Prices by Size (Mini – XL)</summary>
+            <div class="pkg-tier-list">
+              <div class="pkg-tier-row"><span>Full Bath - Mini</span><b data-i18n="fr50">Starting at $50</b></div>
+              <div class="pkg-tier-row"><span>Full Bath - Small</span><b data-i18n="fr70">Starting at $70</b></div>
+              <div class="pkg-tier-row"><span>Full Bath - Medium</span><b data-i18n="fr90">Starting at $90</b></div>
+              <div class="pkg-tier-row"><span>Full Bath - Large</span><b data-i18n="fr110">Starting at $110</b></div>
+              <div class="pkg-tier-row"><span>Full Bath - Extra Large</span><b data-i18n="fr130">Starting at $130</b></div>
+            </div>
+          </details>
+          <a class="btn btn-foam js-book" href="https://booking.moego.pet/ol/landing?name=TPetsGrooming" target="_blank" rel="noopener" data-i18n="p1cta">Book Full Bath</a>
         </article>
 
-        <article class="pkg featured" data-reveal style="--d:70ms">
+        <article class="pkg featured" data-reveal style="--d:60ms">
           <span class="badge" data-i18n="badge">Most Popular</span>
-          <div class="pkg-top">
-            <h3 data-i18n="p2t">Full Grooming</h3>
+          <h3 data-i18n="p2t">Full Groom Service</h3>
+          <div class="pkg-meta">
+            <span class="pkg-from" data-i18n="p2from">Starting at $70</span>
             <span class="pkg-off">15% OFF</span>
           </div>
-          <p class="pkg-tag" data-i18n="p2sub">Complete head-to-tail makeover</p>
+          <p class="pkg-tag" data-i18n="p2sub">Short-Haired &amp; Long-Haired full haircut package</p>
           <ul>
-            <li data-i18n="p2a">Everything in Bath &amp; Brush</li>
-            <li data-i18n="p2b">Full breed haircut &amp; styling</li>
-            <li data-i18n="p2c">Face, paws &amp; tail scissoring</li>
-            <li data-i18n="p2d">Bandana or bow finish</li>
+            <li data-i18n="p2a">Full Haircut &amp; Teeth Brushing</li>
+            <li data-i18n="p2b">Full Bath &amp; Gentle Air-Dry</li>
+            <li data-i18n="p2c">Full Brush-Out</li>
+            <li data-i18n="p2d">Nail Trimming &amp; Smooth Grinding</li>
+            <li data-i18n="p2e">Neat Paw Rounding</li>
+            <li data-i18n="p2f">Ear Cleaning, Sanitary Clean &amp; Pet-Safe Cologne</li>
           </ul>
+          <details class="pkg-tiers">
+            <summary data-i18n="szSum2">Prices by Size (Short / Long Hair)</summary>
+            <div class="pkg-tier-list">
+              <div class="pkg-tier-row"><span data-i18n="fgMini">Mini (Short / Long)</span><b>$70 / $80</b></div>
+              <div class="pkg-tier-row"><span data-i18n="fgSmall">Small (Short / Long)</span><b>$90 / $100</b></div>
+              <div class="pkg-tier-row"><span data-i18n="fgMed">Medium (Short / Long)</span><b>$110 / $120</b></div>
+              <div class="pkg-tier-row"><span data-i18n="fgLrg">Large (Short / Long)</span><b>$130 / $140</b></div>
+              <div class="pkg-tier-row"><span data-i18n="fgXL">X Large (Short / Long)</span><b>$150 / $160</b></div>
+            </div>
+          </details>
           <a class="btn btn-flyer btn-sheen js-book" href="https://booking.moego.pet/ol/landing?name=TPetsGrooming" target="_blank" rel="noopener" data-i18n="p2cta">Book Full Groom</a>
         </article>
 
-        <article class="pkg cat-card" data-reveal style="--d:140ms">
-          <div class="pkg-top">
-            <h3 data-i18n="p3t">Cat Grooming</h3>
+        <article class="pkg curly-card" data-reveal style="--d:120ms">
+          <h3 data-i18n="p3t">Doodles/Curly Coated Full Groom</h3>
+          <div class="pkg-meta">
+            <span class="pkg-from" data-i18n="p3from">Starting at $100</span>
             <span class="pkg-off">15% OFF</span>
           </div>
-          <p class="pkg-tag" data-i18n="p3sub">Calm 1-on-1 feline spa care</p>
+          <p class="pkg-tag" data-i18n="p3sub">Ideal for Poodles, Bichon Frisés, all Doodle &amp; Poo mixes &amp; curly/wavy coats</p>
           <ul>
-            <li data-i18n="p3a">Gentle bath or waterless spa</li>
-            <li data-i18n="p3b">De-shedding &amp; knot removal</li>
-            <li data-i18n="p3c">Lion cut, sanitary or belly trim</li>
-            <li data-i18n="p3d">Nail trim &amp; ear cleaning</li>
+            <li data-i18n="p3a">Full Coat Assessment &amp; Classic Everyday Trim</li>
+            <li data-i18n="p3b">Full Haircut &amp; Teeth Brushing</li>
+            <li data-i18n="p3c">Full Bath, Gentle Air-Dry &amp; Full Brush-Out</li>
+            <li data-i18n="p3d">Nail Trimming &amp; Smooth Grinding</li>
+            <li data-i18n="p3e">Neat Paw Rounding</li>
+            <li data-i18n="p3f">Ear Cleaning, Sanitary Clean &amp; Pet-Safe Cologne</li>
           </ul>
-          <a class="btn btn-foam js-book" href="https://booking.moego.pet/ol/landing?name=TPetsGrooming" target="_blank" rel="noopener" data-i18n="p3cta">Book Cat Groom</a>
+          <details class="pkg-tiers">
+            <summary data-i18n="szSum">Prices by Size (Mini – XL)</summary>
+            <div class="pkg-tier-list">
+              <div class="pkg-tier-row"><span>Doodles/Curly - Mini</span><b data-i18n="fr100">Starting at $100</b></div>
+              <div class="pkg-tier-row"><span>Doodles/Curly - Small</span><b data-i18n="fr120">Starting at $120</b></div>
+              <div class="pkg-tier-row"><span>Doodles/Curly - Medium</span><b data-i18n="fr140">Starting at $140</b></div>
+              <div class="pkg-tier-row"><span>Doodles/Curly - Large</span><b data-i18n="fr160">Starting at $160</b></div>
+              <div class="pkg-tier-row"><span>Doodles/Curly - X Large</span><b data-i18n="fr180">Starting at $180</b></div>
+            </div>
+          </details>
+          <a class="btn btn-foam js-book" href="https://booking.moego.pet/ol/landing?name=TPetsGrooming" target="_blank" rel="noopener" data-i18n="p3cta">Book Doodle Groom</a>
         </article>
 
-        <article class="pkg dental-card" data-reveal style="--d:210ms">
-          <div class="pkg-top">
-            <h3 data-i18n="p4t">Dental Cleaning</h3>
+        <article class="pkg dental-card" data-reveal style="--d:180ms">
+          <h3 data-i18n="p4t">Anesthesia-Free Deep Dental Cleaning</h3>
+          <div class="pkg-meta">
+            <span class="pkg-from" data-i18n="p4from">Starting at $150</span>
             <span class="pkg-off">15% OFF</span>
           </div>
-          <p class="pkg-tag" data-i18n="p4sub">Oral care &amp; spa add-ons</p>
+          <p class="pkg-tag" data-i18n="p4sub">A gentle, anesthesia-free ultrasonic cleaning designed to safely break down surface plaque and tartar, freshen breath, and support your pet's oral hygiene with no sedation or discomfort.</p>
+          <div class="pkg-tier-box">
+            <div class="pkg-tier-list">
+              <div class="pkg-tier-row"><span>Deep Dental Cleaning - Small</span><b data-i18n="fr150">Starting at $150</b></div>
+              <div class="pkg-tier-row"><span>Deep Dental Cleaning - Medium</span><b data-i18n="fr170">Starting at $170</b></div>
+              <div class="pkg-tier-row"><span>Deep Dental Cleaning - Large</span><b data-i18n="fr195">Starting at $195</b></div>
+            </div>
+          </div>
+          <a class="btn btn-sky js-book" href="https://booking.moego.pet/ol/landing?name=TPetsGrooming" target="_blank" rel="noopener" data-i18n="p4cta">Book Deep Dental Cleaning</a>
+        </article>
+
+        <article class="pkg cat-card" data-reveal style="--d:240ms">
+          <h3 data-i18n="p5t">Cat Services</h3>
+          <div class="pkg-meta">
+            <span class="pkg-from" data-i18n="p5from">Starting at $100</span>
+            <span class="pkg-off">15% OFF</span>
+          </div>
+          <div class="pkg-tier-box" style="flex:0;margin:12px 0 4px">
+            <div class="pkg-tier-list">
+              <div class="pkg-tier-row"><span>Cat Full Bath</span><b data-i18n="fr100">Starting at $100</b></div>
+              <div class="pkg-tier-row"><span>Cat Full Groom</span><b data-i18n="fr150">Starting at $150</b></div>
+            </div>
+          </div>
           <ul>
-            <li data-i18n="p4a">Non-anesthetic tartar cleaning</li>
-            <li data-i18n="p4b">Plaque removal &amp; fresh breath</li>
-            <li data-i18n="p4c">De-shedding &amp; flea/tick baths</li>
-            <li data-i18n="p4d">Available standalone or add-on</li>
+            <li data-i18n="p5a">Full Cat-Safe Bath &amp; Gentle Air-Dry</li>
+            <li data-i18n="p5b">Full Brush-Out</li>
+            <li data-i18n="p5c">Gentle Nail Trimming</li>
+            <li data-i18n="p5d">Paw Pad Trim (as needed)</li>
+            <li data-i18n="p5e">Ear Cleaning &amp; Sanitary Clean</li>
+            <li data-i18n="p5f">Styled Haircut (Lion Cut or Comb Cut) or Shave</li>
           </ul>
-          <a class="btn btn-sky js-book" href="https://booking.moego.pet/ol/landing?name=TPetsGrooming" target="_blank" rel="noopener" data-i18n="p4cta">Book Dental Care</a>
+          <a class="btn btn-foam js-book" href="https://booking.moego.pet/ol/landing?name=TPetsGrooming" target="_blank" rel="noopener" data-i18n="p5cta">Book Cat Services</a>
         </article>
       </div>
     </div>
@@ -2429,8 +2652,8 @@ body.overlay-lock .side-dock {
         <p data-i18n="f2a">Tap any Book Now button to schedule your appointment online on MoeGo—our 15% OFF Grand Opening Special applies to all grooming services.</p>
       </details>
       <details>
-        <summary data-i18n="f3q">Do you groom cats and offer dental cleaning?</summary>
-        <p data-i18n="f3a">Yes! We offer dedicated 1-on-1 Cat Grooming as well as gentle non-anesthetic Dental Cleaning for tartar removal and fresh breath.</p>
+        <summary data-i18n="f3q">Do you groom Doodles, cats, and offer anesthesia-free dental cleaning?</summary>
+        <p data-i18n="f3a">Yes! Alongside Full Bath and Full Groom packages, we offer dedicated Doodles/Curly Coated Full Groom, 1-on-1 Cat Services (Cat Full Bath &amp; Cat Full Groom), and Anesthesia-Free Deep Dental Cleaning using gentle ultrasonic plaque &amp; tartar removal.</p>
       </details>
       <details>
         <summary data-i18n="f4q">What hours and areas in Central Florida do you serve?</summary>
@@ -2487,37 +2710,72 @@ const es = {
   ch3: "Perros y gatos",
   st1: "Estacionados en tu entrada",
   st2: "Lun – Dom · 8 AM – 7 PM",
-  sh: "Paquetes completos de Grooming Móvil",
+  sh: "Nuestros Servicios de Grooming",
   sp: "Adaptados al tamaño y pelaje de tu mascota, justo frente a tu puerta.",
-  p1t: "Bath & Brush",
-  p1sub: "Limpieza y frescura de rutina",
-  p1a: "Hidro-baño tibio y secado",
-  p1b: "Cepillado y limpieza de oídos",
-  p1c: "Corte y limado de uñas",
-  p1d: "Recorte sanitario y colonia",
-  p1cta: "Agendar Bath & Brush",
+  szSum: "Ver precios por tamaño (Mini – XL)",
+  szSum2: "Precios por tamaño (Pelo corto / largo)",
+  fr50: "Desde $50",
+  fr70: "Desde $70",
+  fr90: "Desde $90",
+  fr100: "Desde $100",
+  fr110: "Desde $110",
+  fr120: "Desde $120",
+  fr130: "Desde $130",
+  fr140: "Desde $140",
+  fr150: "Desde $150",
+  fr160: "Desde $160",
+  fr170: "Desde $170",
+  fr180: "Desde $180",
+  fr195: "Desde $195",
+  fgMini: "Mini (Corto / Largo)",
+  fgSmall: "Small (Corto / Largo)",
+  fgMed: "Medium (Corto / Largo)",
+  fgLrg: "Large (Corto / Largo)",
+  fgXL: "X Large (Corto / Largo)",
+  p1t: "Full Bath Service",
+  p1from: "Desde $50",
+  p1sub: "Baño completo, cepillado e higiene integral",
+  p1a: "Baño completo y secado suave con aire",
+  p1b: "Cepillado completo (Full Brush-Out)",
+  p1c: "Corte y limado suave de uñas",
+  p1d: "Redondeo prolijo de patitas",
+  p1e: "Limpieza de oídos e higiene sanitaria",
+  p1f: "Perfume / colonia segura para mascotas",
+  p1cta: "Agendar Full Bath",
   badge: "Más pedido",
-  p2t: "Full Grooming",
-  p2sub: "Cambio de look de pies a cabeza",
-  p2a: "Todo lo incluido en Bath & Brush",
-  p2b: "Corte completo según la raza",
-  p2c: "Tijera en carita, patas y cola",
-  p2d: "Pañoleta o lazo incluido",
+  p2t: "Full Groom Service",
+  p2from: "Desde $70",
+  p2sub: "Paquete de corte completo para pelo corto y pelo largo",
+  p2a: "Corte completo (Full Haircut) y cepillado dental",
+  p2b: "Baño completo y secado suave con aire",
+  p2c: "Cepillado completo (Full Brush-Out)",
+  p2d: "Corte y limado suave de uñas",
+  p2e: "Redondeo prolijo de patitas",
+  p2f: "Limpieza de oídos, higiene sanitaria y colonia",
   p2cta: "Agendar Full Groom",
-  p3t: "Cat Grooming",
-  p3sub: "Spa felino 1 a 1 con calma",
-  p3a: "Baño suave o limpieza en seco",
-  p3b: "Deslanado y retiro de nudos",
-  p3c: "Corte león, sanitario o pancita",
-  p3d: "Corte de uñas y limpieza de oídos",
-  p3cta: "Agendar Cat Groom",
-  p4t: "Dental Cleaning",
-  p4sub: "Higiene oral y extras de spa",
-  p4a: "Limpieza de sarro sin anestesia",
-  p4b: "Remoción de placa y aliento fresco",
-  p4c: "Deslanado y baño antipulgas",
-  p4d: "Disponible solo o como adicional",
-  p4cta: "Agendar Dental Care",
+  p3t: "Doodles/Curly Coated Full Groom",
+  p3from: "Desde $100",
+  p3sub: "Ideal para Poodles, Bichon Frisés, mezclas Doodle y Poo y pelajes rizados u ondulados",
+  p3a: "Evaluación de manto y corte clásico práctico uniforme",
+  p3b: "Corte completo (Full Haircut) y cepillado dental",
+  p3c: "Baño completo, secado suave y cepillado profundo",
+  p3d: "Corte y limado suave de uñas",
+  p3e: "Redondeo prolijo de patitas",
+  p3f: "Limpieza de oídos, higiene sanitaria y colonia",
+  p3cta: "Agendar Doodle Groom",
+  p4t: "Anesthesia-Free Deep Dental Cleaning",
+  p4from: "Desde $150",
+  p4sub: "Limpieza ultrasónica suave y sin anestesia diseñada para eliminar placa y sarro superficial, refrescar el aliento y cuidar la higiene oral de tu mascota sin sedación ni molestias.",
+  p4cta: "Agendar Deep Dental Cleaning",
+  p5t: "Cat Services",
+  p5from: "Desde $100",
+  p5a: "Baño seguro para gatos y secado suave con aire",
+  p5b: "Cepillado completo (Full Brush-Out)",
+  p5c: "Corte delicado de uñas",
+  p5d: "Recorte de almohadillas (según necesidad)",
+  p5e: "Limpieza de oídos e higiene sanitaria",
+  p5f: "Corte estilizado (Lion Cut o Comb Cut) o rasurado",
+  p5cta: "Agendar Cat Services",
   ah: "¿T-Pets llega a tu vecindario?",
   ap: "Ingresa tu ZIP code o selecciona una ciudad en el mapa para confirmar cobertura al instante.",
   cl: "Tu ciudad, vecindario o código postal",
@@ -2549,8 +2807,8 @@ const es = {
   f1a: "Nunca. Nuestro estudio móvil nuevo de T-Pets cuenta con agua tibia, generador eléctrico, aire acondicionado y secado profesional propio.",
   f2q: "¿Cómo aplico el 15% OFF de Gran Apertura?",
   f2a: "Toca cualquier botón de Agendar para reservar tu cita online en MoeGo: el 15% OFF de Gran Apertura aplica a todos nuestros servicios.",
-  f3q: "¿Atienden gatos y hacen limpieza dental?",
-  f3a: "¡Sí! Contamos con servicio dedicado de Cat Grooming 1 a 1 y Dental Cleaning sin anestesia para remover sarro y refrescar el aliento.",
+  f3q: "¿Atienden Doodles, gatos y hacen limpieza dental sin anestesia?",
+  f3a: "¡Sí! Además de Full Bath y Full Groom, ofrecemos Doodles/Curly Coated Full Groom, Cat Services 1 a 1 (Cat Full Bath y Cat Full Groom) y Anesthesia-Free Deep Dental Cleaning con ultrasonido suave sin sedación.",
   f4q: "¿Qué horario y zonas de Florida Central cubren?",
   f4a: "Atendemos de lunes a domingo de 8:00 AM a 7:00 PM en los condados de Orange, Osceola, Seminole, Lake, Polk, Sumter y Brevard: desde Orlando, St. Cloud y Kissimmee hasta Clermont, The Villages, Winter Haven, Titusville y Melbourne.",
   fp: "Spa móvil cálido y personalizado estacionado directo en tu entrada en Greater Orlando y Florida Central.",
